@@ -1,0 +1,127 @@
+/* ── Auth Layout ─────────────────────────────── */
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+/* ── Left Panel ──────────────────────────────── */
+.auth-panel {
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+}
+.auth-panel::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.25;
+}
+.auth-panel-content { position: relative; z-index: 1; }
+
+.brand { display: flex; align-items: center; gap: 12px; margin-bottom: 60px; }
+.brand-icon {
+  width: 40px; height: 40px;
+  background: var(--blue);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.brand-icon svg { width: 20px; height: 20px; fill: white; }
+.brand-name { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+.brand-sub { font-size: 11px; color: var(--text3); letter-spacing: 0.5px; }
+
+.panel-headline {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.5px;
+  margin-bottom: 16px;
+}
+.panel-headline span { color: var(--blue); }
+.panel-desc { font-size: 14px; color: var(--text2); line-height: 1.7; max-width: 340px; }
+
+.feature-list { margin-top: 40px; display: flex; flex-direction: column; gap: 14px; }
+.feature-item { display: flex; align-items: center; gap: 12px; }
+.feature-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+.feature-text { font-size: 13px; color: var(--text2); }
+
+.panel-footer { font-size: 12px; color: var(--text3); position: relative; z-index: 1; }
+
+/* ── Right Panel (form) ──────────────────────── */
+.auth-form-wrap {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  background: var(--bg);
+}
+.auth-form-box {
+  width: 100%;
+  max-width: 420px;
+}
+.auth-form-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+.auth-form-sub { font-size: 14px; color: var(--text2); margin-bottom: 32px; }
+
+.auth-footer-link {
+  text-align: center;
+  margin-top: 24px;
+  font-size: 13px;
+  color: var(--text2);
+}
+
+/* ── Password toggle ─────────────────────────── */
+.input-wrap { position: relative; }
+.input-wrap .form-input { padding-right: 42px; }
+.pass-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text3);
+  padding: 4px;
+}
+.pass-toggle:hover { color: var(--text2); }
+.pass-toggle svg { width: 16px; height: 16px; }
+
+/* ── Role selector ───────────────────────────── */
+.role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.role-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px;
+  cursor: pointer;
+  transition: border-color .15s, background .15s;
+  text-align: center;
+  background: var(--surface2);
+}
+.role-card:hover { border-color: var(--border2); }
+.role-card.selected { border-color: var(--blue); background: var(--blue-bg); }
+.role-card input { display: none; }
+.role-name { font-size: 12px; font-weight: 500; color: var(--text); }
+.role-desc { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 768px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-panel { display: none; }
+  .auth-form-wrap { padding: 24px 20px; }
+}
